@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+.superpowers/
+.pytest_cache/
+*.pt
+_to_delete/
