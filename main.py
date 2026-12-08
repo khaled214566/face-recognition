@@ -6,6 +6,11 @@ import sys
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
+# Pré-charger onnxruntime et torch avant PyQt5/faiss évite les conflits de DLL
+# sous Windows (access violation dans onnxruntime et WinError 1114 sur c10.dll).
+import onnxruntime  # noqa: F401
+import torch  # noqa: F401
+
 from PyQt5.QtCore import Qt
 from PyQt5.QtWidgets import QApplication, QMessageBox
 
